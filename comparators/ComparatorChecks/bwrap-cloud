@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Some Cloud images have /run but no /run/user. Lake mounts a private
+# /run/user after binding / read-only. Overlay /run first on those images
+# so bubblewrap can create the private mountpoint without host writes.
+set -euo pipefail
+
+if [[ -d /run/user ]]; then
+    exec bwrap "$@"
+fi
+
+args=()
+while (($#)); do
+    if [[ $1 == --tmpfs && ${2:-} == /run/user ]]; then
+        args+=(--tmpfs /run)
+    fi
+    args+=("$1")
+    if [[ $1 == -- ]]; then
+        shift
+        args+=("$@")
+        break
+    fi
+    shift
+done
+exec bwrap "${args[@]}"

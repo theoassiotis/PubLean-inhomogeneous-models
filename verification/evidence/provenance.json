@@ -1,0 +1,50 @@
+[
+  {
+    "file": "status.tsv",
+    "original_sha256": "013d2bdc716695f7d0d492e5f58a2af7b71f72826b6f28cbc48b059251b2efc1",
+    "published_sha256": "013d2bdc716695f7d0d492e5f58a2af7b71f72826b6f28cbc48b059251b2efc1",
+    "extraction": "Unchanged text"
+  },
+  {
+    "file": "ordinary-build.log",
+    "original_sha256": "5f76e3e90f4db52b0d8148f5cb95f924f35dfb65f5e1e4401cc7881a22787ced",
+    "published_sha256": "5f76e3e90f4db52b0d8148f5cb95f924f35dfb65f5e1e4401cc7881a22787ced",
+    "extraction": "Unchanged text"
+  },
+  {
+    "file": "comparator-matrix.log",
+    "original_sha256": "19dcfa27695982845306d730d19a86e8918251d4884140bf6c43e7df919dc0f7",
+    "published_sha256": "19dcfa27695982845306d730d19a86e8918251d4884140bf6c43e7df919dc0f7",
+    "extraction": "Unchanged text"
+  },
+  {
+    "file": "comparator-principal.log",
+    "original_sha256": "8e7dbf95ce8501b80ac3399f631a7f012959383fd7097e9a54469357d524bf7c",
+    "published_sha256": "8e7dbf95ce8501b80ac3399f631a7f012959383fd7097e9a54469357d524bf7c",
+    "extraction": "Unchanged text"
+  },
+  {
+    "file": "additional-axioms.txt",
+    "original_sha256": "ea975e7613579a5f788ea98a48d2d102a0e535eb1d8b3b77e1f80e97a1c4a7a1",
+    "published_sha256": "ea975e7613579a5f788ea98a48d2d102a0e535eb1d8b3b77e1f80e97a1c4a7a1",
+    "extraction": "Unchanged text"
+  },
+  {
+    "file": "principal-axioms.txt",
+    "original_sha256": "8c32fcdcce15c82c00a29047f2e7606ef87d40e5d20eae9532a5433d90515eaf",
+    "published_sha256": "8c32fcdcce15c82c00a29047f2e7606ef87d40e5d20eae9532a5433d90515eaf",
+    "extraction": "Unchanged text"
+  },
+  {
+    "file": "native-replay.txt",
+    "original_sha256": "3f8dd143732ca25f9d9af1acef8f1d9bcc41fab1c81331895ccb430ce365a9ab",
+    "published_sha256": "3f8dd143732ca25f9d9af1acef8f1d9bcc41fab1c81331895ccb430ce365a9ab",
+    "extraction": "Unchanged text"
+  },
+  {
+    "file": "section2-and-edge-axioms.txt",
+    "original_sha256": "8c32fcdcce15c82c00a29047f2e7606ef87d40e5d20eae9532a5433d90515eaf",
+    "published_sha256": "8c32fcdcce15c82c00a29047f2e7606ef87d40e5d20eae9532a5433d90515eaf",
+    "extraction": "Unchanged text"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ComparatorChecks.Matrix.Challenge",
+  "solution_module": "ComparatorChecks.Matrix.Solution",
+  "theorem_names": [
+    "ComparatorChecks.BlockBridge.theorem134"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

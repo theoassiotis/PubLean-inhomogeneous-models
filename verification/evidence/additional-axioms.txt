@@ -1,0 +1,65 @@
+audit/CheckStatementCorrespondence.lean
+'InhomogeneousModels.StatementAudit.equalTime_rowKernel_eq_packedKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InhomogeneousModels.StatementAudit.discreteLevelLaw_on_source_contours' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+audit/CheckStatementAuditRateContour.lean
+'rateContour_iff_trace_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+audit/CheckStatementAuditSignedMeasure.lean
+'signedMeasure_of_absolute_point_masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'signedMeasure_of_signedArrayLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+audit/CheckStatementAuditBlockBridge.lean
+'corrected_block_bridge_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+audit/CheckStatementAuditStability.lean
+'InhomogeneousModels.HeightDuality.proposition243Birth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InhomogeneousModels.HeightDuality.proposition243Bernoulli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InhomogeneousModels.HeightDuality.proposition243Geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InhomogeneousModels.theorem244' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+audit/CheckStatementAuditSupport.lean
+'InhomogeneousModels.BlockToeplitz.flat_compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InhomogeneousModels.BlockToeplitzBridge.source_correlations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InhomogeneousModels.BlockToeplitzBridge.sourceKernel_eq_blockIntegralKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InhomogeneousModels.BlockToeplitzRHP.exists_circleRHPSolution_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InhomogeneousModels.BlockToeplitzRHP.reproducingKernel_eq_rhp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InhomogeneousModels.BlockToeplitzBridge.finite_correlations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InhomogeneousModels.BlockToeplitzPolynomial.existsUnique_monic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InhomogeneousModels.AztecShuffle.theorem125_at_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InhomogeneousModels.AztecParticle.markedArrayPathLaw_eq_receiving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InhomogeneousModels.ConditionedBirthSeparation.tilted_orderedProbability_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InhomogeneousModels.BlockToeplitzPolynomial.reproduce_left_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InhomogeneousModels.BlockToeplitzPolynomial.kernel_unique_of_right_reproduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InhomogeneousModels.BridgeRHP.scalar_error_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InhomogeneousModels.BridgeScalar.scalar_sourceKernel_tendsto_of_shiftedSolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InhomogeneousModels.BridgeScalar.bridge_bottom_path_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InhomogeneousModels.theorem96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InhomogeneousModels.theorem237' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InhomogeneousModels.theorem244' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InhomogeneousModels.theorem250' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+audit/CheckTheorem220Duplicate.lean
+'printedBesselRepeatedSiteCounterexample' depends on axioms: [propext, Classical.choice, Quot.sound]

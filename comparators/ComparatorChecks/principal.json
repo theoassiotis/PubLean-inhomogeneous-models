@@ -1,0 +1,36 @@
+{
+  "challenge_module": "ComparatorChecks.Challenge",
+  "solution_module": "ComparatorChecks.Solution",
+  "theorem_names": [
+    "ComparatorChecks.theorem29",
+    "ComparatorChecks.theorem214Discrete",
+    "ComparatorChecks.theorem214Continuous",
+    "ComparatorChecks.theorem220",
+    "ComparatorChecks.discreteBesselLaw_unique",
+    "ComparatorChecks.besselNestedCircles",
+    "ComparatorChecks.theorem224Discrete",
+    "ComparatorChecks.theorem224Continuous",
+    "ComparatorChecks.levelFiniteHistoryWeight_permute",
+    "ComparatorChecks.theorem228Discrete",
+    "ComparatorChecks.theorem228Continuous",
+    "ComparatorChecks.theorem232",
+    "ComparatorChecks.theorem237",
+    "ComparatorChecks.proposition240",
+    "ComparatorChecks.proposition243Birth",
+    "ComparatorChecks.proposition243Bernoulli",
+    "ComparatorChecks.proposition243Geometric",
+    "ComparatorChecks.theorem244",
+    "ComparatorChecks.theorem248",
+    "ComparatorChecks.theorem250",
+    "ComparatorChecks.theorem95",
+    "ComparatorChecks.theorem96",
+    "ComparatorChecks.theorem125",
+    "ComparatorChecks.theorem125_at_stage"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

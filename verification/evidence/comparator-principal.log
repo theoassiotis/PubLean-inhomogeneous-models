@@ -1,0 +1,44 @@
+Resolving dependencies
+Building ComparatorChecks.Challenge
+warning: ComparatorChecks/Challenge.lean:32:8: declaration uses `sorry`
+warning: ComparatorChecks/Challenge.lean:49:8: declaration uses `sorry`
+warning: ComparatorChecks/Challenge.lean:63:8: declaration uses `sorry`
+warning: ComparatorChecks/Challenge.lean:73:8: declaration uses `sorry`
+warning: ComparatorChecks/Challenge.lean:87:8: declaration uses `sorry`
+warning: ComparatorChecks/Challenge.lean:94:8: declaration uses `sorry`
+warning: ComparatorChecks/Challenge.lean:103:8: declaration uses `sorry`
+warning: ComparatorChecks/Challenge.lean:114:8: declaration uses `sorry`
+warning: ComparatorChecks/Challenge.lean:125:8: declaration uses `sorry`
+warning: ComparatorChecks/Challenge.lean:136:8: declaration uses `sorry`
+warning: ComparatorChecks/Challenge.lean:159:8: declaration uses `sorry`
+warning: ComparatorChecks/Challenge.lean:186:8: declaration uses `sorry`
+warning: ComparatorChecks/Challenge.lean:201:8: declaration uses `sorry`
+warning: ComparatorChecks/Challenge.lean:209:8: declaration uses `sorry`
+warning: ComparatorChecks/Challenge.lean:214:8: declaration uses `sorry`
+warning: ComparatorChecks/Challenge.lean:221:8: declaration uses `sorry`
+warning: ComparatorChecks/Challenge.lean:228:8: declaration uses `sorry`
+warning: ComparatorChecks/Challenge.lean:235:8: declaration uses `sorry`
+warning: ComparatorChecks/Challenge.lean:250:8: declaration uses `sorry`
+warning: ComparatorChecks/Challenge.lean:263:8: declaration uses `sorry`
+warning: ComparatorChecks/Challenge.lean:288:8: declaration uses `sorry`
+warning: ComparatorChecks/Challenge.lean:301:8: declaration uses `sorry`
+warning: ComparatorChecks/Challenge.lean:316:8: declaration uses `sorry`
+warning: ComparatorChecks/Challenge.lean:321:8: declaration uses `sorry`
+Build completed successfully (4424 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, ComparatorChecks.theorem29, ComparatorChecks.theorem214Discrete, ComparatorChecks.theorem214Continuous, ComparatorChecks.theorem220, ComparatorChecks.discreteBesselLaw_unique, ComparatorChecks.besselNestedCircles, ComparatorChecks.theorem224Discrete, ComparatorChecks.theorem224Continuous, ComparatorChecks.levelFiniteHistoryWeight_permute, ComparatorChecks.theorem228Discrete, ComparatorChecks.theorem228Continuous, ComparatorChecks.theorem232, ComparatorChecks.theorem237, ComparatorChecks.proposition240, ComparatorChecks.proposition243Birth, ComparatorChecks.proposition243Bernoulli, ComparatorChecks.proposition243Geometric, ComparatorChecks.theorem244, ComparatorChecks.theorem248, ComparatorChecks.theorem250, ComparatorChecks.theorem95, ComparatorChecks.theorem96, ComparatorChecks.theorem125, ComparatorChecks.theorem125_at_stage, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChecks.Challenge
+Building ComparatorChecks.Solution
+Build completed successfully (4581 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, ComparatorChecks.theorem29, ComparatorChecks.theorem214Discrete, ComparatorChecks.theorem214Continuous, ComparatorChecks.theorem220, ComparatorChecks.discreteBesselLaw_unique, ComparatorChecks.besselNestedCircles, ComparatorChecks.theorem224Discrete, ComparatorChecks.theorem224Continuous, ComparatorChecks.levelFiniteHistoryWeight_permute, ComparatorChecks.theorem228Discrete, ComparatorChecks.theorem228Continuous, ComparatorChecks.theorem232, ComparatorChecks.theorem237, ComparatorChecks.proposition240, ComparatorChecks.proposition243Birth, ComparatorChecks.proposition243Bernoulli, ComparatorChecks.proposition243Geometric, ComparatorChecks.theorem244, ComparatorChecks.theorem248, ComparatorChecks.theorem250, ComparatorChecks.theorem95, ComparatorChecks.theorem96, ComparatorChecks.theorem125, ComparatorChecks.theorem125_at_stage, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChecks.Solution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

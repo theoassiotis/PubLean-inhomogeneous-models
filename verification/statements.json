@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "statements": [
+    {
+      "declaration": "ComparatorChecks.theorem29",
+      "signature": "theorem theorem29 :\n  ∀ (a : Rates) (α β : List ℝ) (t : ℝ≥0),\n    (∀ r ∈ α, BernoulliBound a r) → (∀ r ∈ β, GeometricBound a r) →\n    ∃ μ : Measure InfiniteArray,\n      IsProbabilityMeasure μ ∧\n      (∀ (N : ℕ) (z : Array N),\n        (μ {y | y.truncate N = z}).toReal = packedTerminalMass a α β t z) ∧\n      (∃ outer inner, CorrelationContours a outer inner {r | r ∈ α} {r | r ∈ β}) ∧\n      ∀ (outer inner : Contour),\n        CorrelationContours a outer inner {r | r ∈ α} {r | r ∈ β} →\n        ∀ (m : ℕ) (sites : Fin (m + 1) → ArraySite), Function.Injective sites →\n          ((μ {z | ∀ i, arrayOccupies z (sites i)}).toReal : ℂ) =\n            Matrix.det (fun i j => packedKernel a outer inner (packedSymbol α β t)\n              (sites i) (sites j))",
+      "signature_token_sha256": "5cacfc44b869f5e9144a6697ad88ed17c9ff2b352324a4771a890c5e7a50577d",
+      "proof_status": "proved in the corresponding solution",
+      "external_mathematical_hypotheses": "Exactly the explicit hypotheses in the signature and the definitions referenced there; see CORRESPONDENCE.md",
+      "challenge": "comparators/ComparatorChecks/Challenge.lean"
+    },
+    {
+      "declaration": "ComparatorChecks.theorem214Discrete",
+      "signature": "theorem theorem214Discrete :\n  ∀ (a : Rates) (steps : ℕ → DiscreteStep),\n    (∀ k, (steps k).admissible a) →\n    ∃ μ : Measure (ℕ → InfiniteArray),\n      PackedArrayPathLaw (fun _ => arrayDiscrete a steps) μ ∧\n      ∀ horizon : ℕ,\n        let good := fun outer inner => CorrelationContours a outer inner\n          (bernoulliParameters steps 0 horizon) (geometricParameters steps 0 horizon)\n        (∃ outer inner, good outer inner) ∧\n        ∀ outer inner, good outer inner →\n          RowConclusions a (discreteSymbol steps) μ horizon outer inner",
+      "signature_token_sha256": "152b1edd3c4b4d6d418056dd5b5cb4829f6a7a3016fbc49044497554e1c204c7",
+      "proof_status": "proved in the corresponding solution",
+      "external_mathematical_hypotheses": "Exactly the explicit hypotheses in the signature and the definitions referenced there; see CORRESPONDENCE.md",
+      "challenge": "comparators/ComparatorChecks/Challenge.lean"
+    },
+    {
+      "declaration": "ComparatorChecks.theorem214Continuous",
+      "signature": "theorem theorem214Continuous :\n  ∀ a : Rates, ∃ μ : Measure (ℝ≥0 → InfiniteArray),\n    PackedArrayPathLaw (fun N => arrayContinuous N a) μ ∧\n    (∃ outer inner, CorrelationContours a outer inner ∅ ∅) ∧\n    ∀ (horizon : ℝ≥0) (outer inner : Contour),\n      CorrelationContours a outer inner ∅ ∅ →\n      RowConclusions a continuousSymbol μ horizon outer inner",
+      "signature_token_sha256": "c385003f53c8d2f4d4b72364164407fecf5c04c8d89a4fcad5b2f31d588476ca",
+      "proof_status": "proved in the corresponding solution",
+      "external_mathematical_hypotheses": "Exactly the explicit hypotheses in the signature and the definitions referenced there; see CORRESPONDENCE.md",
+      "challenge": "comparators/ComparatorChecks/Challenge.lean"
+    },
+    {
+      "declaration": "ComparatorChecks.theorem220",
+      "signature": "theorem theorem220 :\n  ∀ (a : Rates) (ζ ā : ℝ) (hζ : 0 < ζ) (hmean : Tendsto (rateMean a) atTop (𝓝 ā)),\n    let μ := besselLaw (ζ * ā) (mul_pos hζ (rateMean_limit_pos a hmean)).le\n    (∀ S : Finset ℤ, (((μ : Measure Config) (inclusion S)).toReal : ℂ) =\n      Matrix.det (fun i j : S => discreteBesselKernel (ζ * ā) i.val j.val)) ∧\n    Tendsto (prelimitProbability a ζ hζ.le) atTop (𝓝 μ) ∧\n    (∀ᵐ η ∂(μ : Measure Config), StrictAnti (orderedPoint η) ∧\n      Set.range (orderedPoint η) = {x : ℤ | η x = true}) ∧\n    ∀ m : ℕ, TendstoInDistribution (fun n => actualTop ζ hζ.le m n) atTop\n      (fun η (i : Fin (m + 1)) => orderedPoint η i.val)\n      (fun _ : ℕ => packedContinuousPathMeasure a) (μ : Measure Config)",
+      "signature_token_sha256": "53f38c1e021df3622eac112580b993d71fb1e8e7b889aac4386083bb2333ceb3",
+      "proof_status": "proved in the corresponding solution",
+      "external_mathematical_hypotheses": "Exactly the explicit hypotheses in the signature and the definitions referenced there; see CORRESPONDENCE.md",
+      "challenge": "comparators/ComparatorChecks/Challenge.lean"
+    },
+    {
+      "declaration": "ComparatorChecks.discreteBesselLaw_unique",
+      "signature": "theorem discreteBesselLaw_unique (σ : ℝ) (hσ : 0 < σ) (ν : ProbabilityMeasure Config)\n    (hν : ∀ S : Finset ℤ, (((ν : Measure Config) (inclusion S)).toReal : ℂ) =\n      Matrix.det (fun i j : S => discreteBesselKernel σ i.val j.val)) :\n    ν = besselLaw σ hσ.le",
+      "signature_token_sha256": "b7cd2d500e94b812bc66c916b0156d489e420dd1d9dbdc28dca87dbbf29310cc",
+      "proof_status": "proved in the corresponding solution",
+      "external_mathematical_hypotheses": "Exactly the explicit hypotheses in the signature and the definitions referenced there; see CORRESPONDENCE.md",
+      "challenge": "comparators/ComparatorChecks/Challenge.lean"
+    },
+    {
+      "declaration": "ComparatorChecks.besselNestedCircles",
+      "signature": "theorem besselNestedCircles :\n  ∀ (σ : ℝ) (x y : ℤ) {inner outer : ℝ} (hi : 0 < inner) (hio : inner < outer),\n    discreteBesselKernel σ x y = doubleContourIntegral\n      (circleContour 0 inner hi) (circleContour 0 outer (hi.trans hio)) (fun zv =>\n        zv.1 ^ x / zv.2 ^ (y + 1) *\n          Complex.exp (zv.1⁻¹ - zv.2⁻¹ + (zv.2 - zv.1) * (σ : ℂ)) / (zv.2 - zv.1))",
+      "signature_token_sha256": "9ea72a2b448c20a5f2e17371d418f6d31bfa54f355636de4a2c4c3ebd146b9bc",
+      "proof_status": "proved in the corresponding solution",
+      "external_mathematical_hypotheses": "Exactly the explicit hypotheses in the signature and the definitions referenced there; see CORRESPONDENCE.md",
+      "challenge": "comparators/ComparatorChecks/Challenge.lean"
+    },
+    {
+      "declaration": "ComparatorChecks.theorem224Discrete",
+      "signature": "theorem theorem224Discrete :\n  ∀ (kind : LevelTiltKind) (a : Rates) (γ : ℕ → ℝ) (hγ : ∀ k, kind.admissible (γ k)),\n    kind.spatialAdmissible a → ∀ step, kind.discreteStep = some step →\n    ∃ μ : Measure (ℕ → InfiniteArray),\n      PackedArrayPathLaw (fun _ => LevelDiscreteArrayPath.transition (tiltedLevelRates kind a γ hγ) step) μ ∧\n      (∃ R C, a.spread < R ∧ RateContour a R C ∧ (kind = .geometric → R ≤ 1)) ∧\n      ∀ R C, 0 < R → RateContour a R C → (kind = .geometric → R ≤ 1) →\n        LevelRowConclusions kind a γ (fun s t => kind.natTime (t - s)) C μ",
+      "signature_token_sha256": "f5b138d86843108d69b10c76df99a377a20e4e9c298e4c8b5dd70b2dcc37b662",
+      "proof_status": "proved in the corresponding solution",
+      "external_mathematical_hypotheses": "Exactly the explicit hypotheses in the signature and the definitions referenced there; see CORRESPONDENCE.md",
+      "challenge": "comparators/ComparatorChecks/Challenge.lean"
+    },
+    {
+      "declaration": "ComparatorChecks.theorem224Continuous",
+      "signature": "theorem theorem224Continuous :\n  ∀ (a : Rates) (γ : ℕ → ℝ) (hγ : ∀ k, 0 ≤ γ k),\n    ∃ μ : Measure (ℝ≥0 → InfiniteArray),\n      PackedArrayPathLaw (fun (_ : ℕ) (s t : ℝ≥0) =>\n        LevelBirthArray.birth (tiltedLevelRates .pureBirth a γ hγ) (t - s : ℝ≥0)) μ ∧\n      (∃ R C, 0 < R ∧ RateContour a R C) ∧\n      ∀ R C, 0 < R → RateContour a R C →\n        LevelRowConclusions .pureBirth a γ (fun s t => t - s) C μ",
+      "signature_token_sha256": "6acd09f9373baecd9cb460b8791c9c972e15a46850a3b5852a7da3ff198a1e21",
+      "proof_status": "proved in the corresponding solution",
+      "external_mathematical_hypotheses": "Exactly the explicit hypotheses in the signature and the definitions referenced there; see CORRESPONDENCE.md",
+      "challenge": "comparators/ComparatorChecks/Challenge.lean"
+    },
+    {
+      "declaration": "ComparatorChecks.levelFiniteHistoryWeight_permute",
+      "signature": "theorem levelFiniteHistoryWeight_permute {τ : Type*} [Zero τ]\n    (kind : LevelTiltKind) (a : Rates) (C : Contour) (lag : τ → τ → kind.Time)\n    {n m : ℕ} (γ : Fin n → ℝ) (σ : Equiv.Perm (Fin n))\n    (times : Fin (m + 1) → τ) (states : Fin (m + 1) → W n) :\n    finiteHistoryWeight (fun s t => levelRowKernel a C kind (lag s t) (γ ∘ σ))\n        (packedRow n) times states =\n      finiteHistoryWeight (fun s t => levelRowKernel a C kind (lag s t) γ)\n        (packedRow n) times states",
+      "signature_token_sha256": "b8553a9eaab4aee374b01990d30aae99a9acffc777f0b82a03abeb3f8b4904cc",
+      "proof_status": "proved in the corresponding solution",
+      "external_mathematical_hypotheses": "Exactly the explicit hypotheses in the signature and the definitions referenced there; see CORRESPONDENCE.md",
+      "challenge": "comparators/ComparatorChecks/Challenge.lean"
+    },
+    {
+      "declaration": "ComparatorChecks.theorem228Discrete",
+      "signature": "theorem theorem228Discrete :\n  ∀ (n : ℕ) (a : Rates) (kind : Kind) (γ : Fin (n+1) → ℝ)\n      (hγ : ∀ i, kind.levelKind.admissible (γ i))\n      (hp : ScalarProbability a kind γ hγ),\n    ConditionedSurvival.DriftSeparation a kind.levelKind γ →\n    (∃ C : Contour, (∀ k, (a.atSite k : ℂ) ∈ C.inside) ∧\n      (kind = .geometric → (-1 : ℂ) ∈ C.outside)) ∧\n    (∀ x : W (n+1), 0 < survivalProbability a kind γ hγ hp x ∧\n      IsProbabilityMeasure (conditionedMeasure a kind γ hγ hp x)) ∧\n    ∀ (C : Contour), (∀ k, (a.atSite k : ℂ) ∈ C.inside) →\n      (kind = .geometric → (-1 : ℂ) ∈ C.outside) →\n      (∀ (t : ℕ) (x y : W (n+1)),\n        ((conditionedMeasure a kind γ hγ hp x).real {ω | ω t=y.val} : ℂ) =\n          levelRowKernel a C kind.levelKind (kind.time t) γ x y) ∧\n      ∀ (x y z : W (n+1)) (m d : ℕ) (A : Set (Finset.Iic m → Fin (n+1) → ℕ)),\n        (∀ v ∈ A, v ⟨m, Finset.mem_Iic.mpr le_rfl⟩=y.val) →\n        ((conditionedMeasure a kind γ hγ hp x).real\n            {ω | frestrictLe m ω ∈ A ∧ ω (m+d)=z.val} : ℂ) =\n          ((conditionedMeasure a kind γ hγ hp x).real (frestrictLe m ⁻¹' A) : ℂ) *\n            levelRowKernel a C kind.levelKind (kind.time d) γ y z",
+      "signature_token_sha256": "de1ef22c7bc7e7b6e2c99e733db7c220458efa929ed03433b86d7af453be202b",
+      "proof_status": "proved in the corresponding solution",
+      "external_mathematical_hypotheses": "Exactly the explicit hypotheses in the signature and the definitions referenced there; see CORRESPONDENCE.md",
+      "challenge": "comparators/ComparatorChecks/Challenge.lean"
+    },
+    {
+      "declaration": "ComparatorChecks.theorem228Continuous",
+      "signature": "theorem theorem228Continuous :\n  ∀ (n : ℕ) (a : Rates) (γ : Fin (n+1) → ℝ)\n      (hγ : ∀ i, LevelTiltKind.pureBirth.admissible (γ i)),\n    ConditionedSurvival.DriftSeparation a .pureBirth γ →\n    let b := tiltedFamily a γ hγ\n    (∃ C : Contour, ∀ k, (a.atSite k : ℂ) ∈ C.inside) ∧\n    (∀ x : W (n+1),\n      (actualMeasure b x).map (fun ω (i : Fin (n+1)) (t : ℝ≥0) =>\n        DetStructures.Path.timeState (α := Fin (n+1) → ℕ) t ω i) =\n        Measure.pi (fun i => ConditionedBirthSeparation.scalarPathLaw (b i) (x.val i)) ∧\n      0 < (actualMeasure b x).real (ForeverEvent (n+1)) ∧\n      IsProbabilityMeasure (foreverConditionedMeasure b x)) ∧\n    ∀ (C : Contour), (∀ k, (a.atSite k : ℂ) ∈ C.inside) →\n      (∀ (t : ℝ≥0) (x y : W (n+1)),\n        ((foreverConditionedMeasure b x).real\n            {ω | DetStructures.Path.timeState t ω = y.val} : ℂ) =\n          levelRowKernel a C .pureBirth t γ x y) ∧\n      ∀ (m : ℕ) (x : W (n+1)) (times : Fin (m+1) → ℝ≥0), Monotone times → ∀\n        (states : Fin (m+1) → W (n+1)) (t : ℝ≥0),\n        times (Fin.last m) ≤ t → ∀ y : W (n+1),\n        ((foreverConditionedMeasure b x).real (ObservationEvent times states ∩\n            {ω | DetStructures.Path.timeState t ω = y.val}) : ℂ) =\n          ((foreverConditionedMeasure b x).real (ObservationEvent times states) : ℂ) *\n            levelRowKernel a C .pureBirth (t - times (Fin.last m)) γ (states (Fin.last m)) y",
+      "signature_token_sha256": "5b1fad4ac52299a9fb352f6075d955756c44b77ee4f251cb199471275067d435",
+      "proof_status": "proved in the corresponding solution",
+      "external_mathematical_hypotheses": "Exactly the explicit hypotheses in the signature and the definitions referenced there; see CORRESPONDENCE.md",
+      "challenge": "comparators/ComparatorChecks/Challenge.lean"
+    },
+    {
+      "declaration": "ComparatorChecks.theorem232",
+      "signature": "theorem theorem232 :\n  (∀ (a : Rates) (steps : ℕ → DiscreteStep), (∀ k, (steps k).admissible a) →\n    ∀ (s t : ℕ), s ≤ t →\n      (∃ C, ScalarIntervalContour a C (geometricParameters steps s t)) ∧\n      ∀ C, ScalarIntervalContour a C (geometricParameters steps s t) →\n        SignedEdges a C (discreteSymbol steps s t) ∧\n        EdgeTransitions a C (discreteSymbol steps s t) (fun _ => arrayDiscrete a steps s t)) ∧\n  ∀ (a : Rates) (s t : ℝ≥0), s ≤ t →\n    (∃ C, ScalarIntervalContour a C ∅) ∧\n    ∀ C, ScalarIntervalContour a C ∅ →\n      SignedEdges a C (continuousSymbol s t) ∧\n      EdgeTransitions a C (continuousSymbol s t) (fun N => arrayContinuous N a s t)",
+      "signature_token_sha256": "30c611dbc12601ed9385414f8cdcfae75d3edaf3fc8afd8dabf8f139d78c5e9c",
+      "proof_status": "proved in the corresponding solution",
+      "external_mathematical_hypotheses": "Exactly the explicit hypotheses in the signature and the definitions referenced there; see CORRESPONDENCE.md",
+      "challenge": "comparators/ComparatorChecks/Challenge.lean"
+    },
+    {
+      "declaration": "ComparatorChecks.theorem237",
+      "signature": "theorem theorem237 :\n  ∀ (a : Rates), 1 ≤ a.lower → ∀ (ω : GraphParameters a),\n    (∃ (R : ℝ) (C : Contour), 0 < R ∧ ω.beta 0 * R < 1 ∧ RateContour a R C) ∧\n    ∀ (R : ℝ) (C : Contour), 0 < R → ω.beta 0 * R < 1 → RateContour a R C →\n      GraphDuality.correctedMass a C ω.symbol ∈ (GraphDuality.coherentSet a).extremePoints ℝ",
+      "signature_token_sha256": "266c9fef930990373e2a15be93658fc1c6e1961292cf0fd3500f7b1f84daa552",
+      "proof_status": "proved in the corresponding solution",
+      "external_mathematical_hypotheses": "Exactly the explicit hypotheses in the signature and the definitions referenced there; see CORRESPONDENCE.md",
+      "challenge": "comparators/ComparatorChecks/Challenge.lean"
+    },
+    {
+      "declaration": "ComparatorChecks.proposition240",
+      "signature": "theorem proposition240 :\n  Function.Involutive HeightDuality.height",
+      "signature_token_sha256": "785d284f9216b352aa83c5d6703fb9852037ad79a9c193e50974286d3dfc5ec0",
+      "proof_status": "proved in the corresponding solution",
+      "external_mathematical_hypotheses": "Exactly the explicit hypotheses in the signature and the definitions referenced there; see CORRESPONDENCE.md",
+      "challenge": "comparators/ComparatorChecks/Challenge.lean"
+    },
+    {
+      "declaration": "ComparatorChecks.proposition243Birth",
+      "signature": "theorem proposition243Birth (θ : ℕ → ℕ → ℝ) (h : ContinuousEnvironment θ)\n    (x : StableArray) :\n    ∀ᵐ ω ∂HeightDualityBirthPath.depthMeasure (environmentRates θ h) x.val,\n      ∀ t : ℝ≥0, Stable (HeightDualityBirthPath.realization ω t)",
+      "signature_token_sha256": "742f4c2181285fbbcc2e0dfe288630c9543ce057140b709e2a1e523002085b23",
+      "proof_status": "proved in the corresponding solution",
+      "external_mathematical_hypotheses": "Exactly the explicit hypotheses in the signature and the definitions referenced there; see CORRESPONDENCE.md",
+      "challenge": "comparators/ComparatorChecks/Challenge.lean"
+    },
+    {
+      "declaration": "ComparatorChecks.proposition243Bernoulli",
+      "signature": "theorem proposition243Bernoulli (θ : ℕ → ℕ → ℝ) (h : DiscreteEnvironment θ)\n    (x : StableArray) :\n    ∀ᵐ ω ∂HeightDualityDiscretePath.pathMeasure (environmentRates θ h.continuous)\n      (.bernoulli 1) (bernoulliEnvironment_admissible θ h) x.val, ∀ t : ℕ, Stable (ω t)",
+      "signature_token_sha256": "c08850647c6f1aa3eed2f80da7be5d8dec06ca5eabfc0295550ef1e175eb5843",
+      "proof_status": "proved in the corresponding solution",
+      "external_mathematical_hypotheses": "Exactly the explicit hypotheses in the signature and the definitions referenced there; see CORRESPONDENCE.md",
+      "challenge": "comparators/ComparatorChecks/Challenge.lean"
+    },
+    {
+      "declaration": "ComparatorChecks.proposition243Geometric",
+      "signature": "theorem proposition243Geometric (θ : ℕ → ℕ → ℝ) (h : DiscreteEnvironment θ)\n    (x : StableArray) :\n    ∀ᵐ ω ∂HeightDualityDiscretePath.pathMeasure (geometricEnvironmentRates θ h)\n        (.geometric 1) zero_le_one x.val, ∀ t : ℕ, Stable (ω t)",
+      "signature_token_sha256": "698d2c487ff253802f1e059216a4fd83e7c66f7476cb4fdba4b6b65888afda42",
+      "proof_status": "proved in the corresponding solution",
+      "external_mathematical_hypotheses": "Exactly the explicit hypotheses in the signature and the definitions referenced there; see CORRESPONDENCE.md",
+      "challenge": "comparators/ComparatorChecks/Challenge.lean"
+    },
+    {
+      "declaration": "ComparatorChecks.theorem244",
+      "signature": "theorem theorem244 :\n  (∀ θ h x, (HeightDualityBirthPath.pathMeasure (HeightDuality.environmentRates θ h) x.val).map\n    HeightDuality.heightPath = HeightDualityBirthPath.pathMeasure\n      (HeightDuality.environmentRates (fun u n => θ n u) h.transpose) (HeightDuality.height x).val) ∧\n  (∀ θ h x, (HeightDualityDiscretePath.pathMeasure (HeightDuality.environmentRates θ h.continuous)\n    (.bernoulli 1) (HeightDuality.bernoulliEnvironment_admissible θ h) x.val).map HeightDuality.heightPath =\n      HeightDualityDiscretePath.pathMeasure (HeightDuality.geometricEnvironmentRates (fun u n => θ n u) h.transpose)\n        (.geometric 1) zero_le_one (HeightDuality.height x).val) ∧\n  (∀ θ h x, (HeightDualityDiscretePath.pathMeasure (HeightDuality.geometricEnvironmentRates θ h)\n    (.geometric 1) zero_le_one x.val).map HeightDuality.heightPath = HeightDualityDiscretePath.pathMeasure\n      (HeightDuality.environmentRates (fun u n => θ n u) h.transpose.continuous) (.bernoulli 1)\n      (HeightDuality.bernoulliEnvironment_admissible _ h.transpose) (HeightDuality.height x).val)",
+      "signature_token_sha256": "cc3abb3239e9a4358c9e91248dfc8e251de44f0ac3f9380aa5436333d8891041",
+      "proof_status": "proved in the corresponding solution",
+      "external_mathematical_hypotheses": "Exactly the explicit hypotheses in the signature and the definitions referenced there; see CORRESPONDENCE.md",
+      "challenge": "comparators/ComparatorChecks/Challenge.lean"
+    },
+    {
+      "declaration": "ComparatorChecks.theorem248",
+      "signature": "theorem theorem248 :\n  ∀ (a : Rates), a.upper < 1 → ∀ (z₁ z₂ : ℕ → ℝ),\n    (∀ x, 0 < z₁ x) → (∀ x, 0 < z₂ x) →\n    (∀ x, z₁ x / (z₁ x + z₂ x) = a.atSite x) →\n    ∃ μ : Measure CoverTrajectory, IsProbabilityMeasure μ ∧\n      (∀ (k : ℕ) (d : DimerCover k),\n        μ.real {trajectory | trajectory k = d} = normalizedMass (separableWeight z₁ z₂ k) d) ∧\n      (∀ n : ℕ, ∀ᵐ d ∂μ, coverRowPath n d 0 = packedRow (n+1)) ∧\n      ∀ h : ℕ, (∃ C I, rowContours a h C I) ∧\n        ∀ C I, rowContours a h C I → ∀ n, CoverRowConclusions a μ h C I n",
+      "signature_token_sha256": "da1954650e61923ee20c09952be9bb9a17cc39ee6becf2040ee346724cf64469",
+      "proof_status": "proved in the corresponding solution",
+      "external_mathematical_hypotheses": "Exactly the explicit hypotheses in the signature and the definitions referenced there; see CORRESPONDENCE.md",
+      "challenge": "comparators/ComparatorChecks/Challenge.lean"
+    },
+    {
+      "declaration": "ComparatorChecks.theorem250",
+      "signature": "theorem theorem250 :\n  ∀ (a : Rates) (c : ℝ) (A B m : ℕ) (α : Fin A → ℝ) (β : Fin B → ℝ)\n    (H : Finset (Fin A)) (order : Fin (m+2) ≃ Fin A ⊕ Fin B),\n    0 ≤ c → c < 1/3 → CoreBounds a c →\n    PolynomialBounds c α β (Fin.elim0 : Fin 0 → ℝ) H →\n    ∃ (η : ℝ) (ν : (N : ℕ) → ProbabilityMeasure (RawHistory (1*N) m))\n      (μ : ProbabilityMeasure (Occupation m)),\n      0 < η ∧ η < 1-2*c ∧\n      (∀ N, (ν N : Measure (RawHistory (1*N) m)) =\n        ProbabilityTheory.cond (independentHistoryLaw a (sourceSteps α β order) (1*N) m)\n          (bridgeEvent (sourceSteps α β order) (1*N) H.card m)) ∧\n      (∀ᵐ ω ∂(μ : Measure (Occupation m)), ∀ r : Fin (m+1),\n        StrictMono (fun i : ℕ => readRank H.card r i ω) ∧\n        (∀ i, readRank H.card r i ω ∈ Set.Icc i (H.card+i)) ∧\n        ∀ x, ω (r,x) = true ↔ ∃ i, readRank H.card r i ω = x) ∧\n      (∀ (ρ σ : ℝ) (hρ : 0 < ρ) (hσ : 0 < σ), η < ρ → ρ < 1 → 1 < σ → σ < η⁻¹ →\n        ∀ (k : ℕ) (sites : Fin (k+1) → Sites m), Function.Injective sites →\n          (((μ : Measure (Occupation m))\n            {ω | ∀ i, ∃ j, readRank H.card (sites i).1 j ω = (sites i).2}).toReal : ℂ) =\n            Matrix.det (fun i j => bridgeSourceLimitKernel a α β H order ρ σ hρ hσ (sites i) (sites j))) ∧\n      ∀ k : ℕ, Tendsto (fun N => (ν N).map (rawFiniteBottomPaths k)) atTop\n        (𝓝 (μ.map (bottomPaths H.card k)))",
+      "signature_token_sha256": "4533ee0ab3181a4a24287d33ce95de8a52cb60a545275b5c20d2d2a31cc3afbf",
+      "proof_status": "proved in the corresponding solution",
+      "external_mathematical_hypotheses": "Exactly the explicit hypotheses in the signature and the definitions referenced there; see CORRESPONDENCE.md",
+      "challenge": "comparators/ComparatorChecks/Challenge.lean"
+    },
+    {
+      "declaration": "ComparatorChecks.theorem95",
+      "signature": "theorem theorem95 :\n  (∀ (a : Rates) (steps : ℕ → DiscreteStep), (∀ k, (steps k).admissible a) →\n    ∀ (s t : ℕ), s ≤ t →\n      (∃ C, ScalarIntervalContour a C (geometricParameters steps s t)) ∧\n      ∀ C, ScalarIntervalContour a C (geometricParameters steps s t) →\n        EdgeTransitions a C (discreteSymbol steps s t) (fun _ => arrayDiscrete a steps s t)) ∧\n  ∀ (a : Rates) (s t : ℝ≥0), s ≤ t →\n    (∃ C, ScalarIntervalContour a C ∅) ∧\n    ∀ C, ScalarIntervalContour a C ∅ →\n      EdgeTransitions a C (continuousSymbol s t) (fun N => arrayContinuous N a s t)",
+      "signature_token_sha256": "956324a892b62f6daa4c7cfcfee66c06feb2ea5ea62a49b654a177c355fc10b5",
+      "proof_status": "proved in the corresponding solution",
+      "external_mathematical_hypotheses": "Exactly the explicit hypotheses in the signature and the definitions referenced there; see CORRESPONDENCE.md",
+      "challenge": "comparators/ComparatorChecks/Challenge.lean"
+    },
+    {
+      "declaration": "ComparatorChecks.theorem96",
+      "signature": "theorem theorem96 :\n  (∀ (a : Rates) (steps : ℕ → DiscreteStep), (∀ k, (steps k).admissible a) →\n    ∀ (s t : ℕ), s ≤ t →\n      (∃ C, ScalarIntervalContour a C (geometricParameters steps s t)) ∧\n      ∀ C, ScalarIntervalContour a C (geometricParameters steps s t) →\n        SignedEdges a C (discreteSymbol steps s t) ∧\n        EdgeTransitions a C (discreteSymbol steps s t) (fun _ => arrayDiscrete a steps s t)) ∧\n  ∀ (a : Rates) (s t : ℝ≥0), s ≤ t →\n    (∃ C, ScalarIntervalContour a C ∅) ∧\n    ∀ C, ScalarIntervalContour a C ∅ →\n      SignedEdges a C (continuousSymbol s t) ∧\n      EdgeTransitions a C (continuousSymbol s t) (fun N => arrayContinuous N a s t)",
+      "signature_token_sha256": "636bf4a48910c951018ec61fb0a3944a76e6befbab1b7b2e25369877208b4d5f",
+      "proof_status": "proved in the corresponding solution",
+      "external_mathematical_hypotheses": "Exactly the explicit hypotheses in the signature and the definitions referenced there; see CORRESPONDENCE.md",
+      "challenge": "comparators/ComparatorChecks/Challenge.lean"
+    },
+    {
+      "declaration": "ComparatorChecks.theorem125",
+      "signature": "theorem theorem125 {N : ℕ} {W : Weighting N} (hW : Positive W) (d : DimerCover N) :\n    shuffleDistribution W d = normalizedMass W d",
+      "signature_token_sha256": "efe081d05e1434f3a3087e9d5ec4cc027d39b11ece8f7b597a5e48e864e69173",
+      "proof_status": "proved in the corresponding solution",
+      "external_mathematical_hypotheses": "Exactly the explicit hypotheses in the signature and the definitions referenced there; see CORRESPONDENCE.md",
+      "challenge": "comparators/ComparatorChecks/Challenge.lean"
+    },
+    {
+      "declaration": "ComparatorChecks.theorem125_at_stage",
+      "signature": "theorem theorem125_at_stage (k m : ℕ) {W : Weighting (k+m)} (hW : Positive W)\n    (d : DimerCover k) :\n    shuffleDistribution (renewMany k m W) d = normalizedMass (renewMany k m W) d",
+      "signature_token_sha256": "993e2750234967615e4f44366babb092c19f9d39e88258b751710d91cf4da17e",
+      "proof_status": "proved in the corresponding solution",
+      "external_mathematical_hypotheses": "Exactly the explicit hypotheses in the signature and the definitions referenced there; see CORRESPONDENCE.md",
+      "challenge": "comparators/ComparatorChecks/Challenge.lean"
+    },
+    {
+      "declaration": "ComparatorChecks.BlockBridge.theorem134",
+      "signature": "theorem theorem134\n    {a : Rates} {R : ℝ} {b : ℂ} {radius : ℝ}\n    (hr : 0 < radius) (hR : a.spread < R)\n    (hC : RateContour a R (circleContour b radius hr))\n    {d : ℕ} [NeZero d] {f : ℕ → Symbol d}\n    (N M m : ℕ) (hN : 0 < N)\n    (hf : HolomorphicPrefix R f (m+1))\n    (hp : Positivity a (circleContour b radius hr) f N M m) :\n    let C := circleContour b radius hr\n    ∃ Y : ℂ → BlockMatrix d, IsCircleRHPSolution a f N M m b radius Y ∧\n      (∀ X : ℂ → BlockMatrix d, IsCircleRHPSolution a f N M m b radius X →\n        EqOn X Y (sphere b radius)ᶜ) ∧\n      (∀ {w z : ℂ}, w ∉ sphere b radius → z ≠ w →\n        BlockToeplitzPolynomial.reproducingKernel a C f N M m w z =\n          (z-w)⁻¹ • ((lowerRowSelector d * (Y w)⁻¹) * (Y z * upperSelector d))) ∧\n      ∀ (k : ℕ) (t : Fin k → Fin (m+1)) (x : Fin k → ℕ) (j : Fin k → Fin d),\n        Function.Injective (fun u => (t u, x u*d+(j u).val)) →\n        ((law a C f N M m\n          {h : History (d*N) m | ∀ u, ∃ p : Fin (d*N),\n            (h (t u)).val p = x u*d+(j u).val}).toReal : ℂ) =\n          Matrix.det (Matrix.of (fun u v =>\n            (if t v < t u then (a.atSite (x u) : ℂ)⁻¹ * C.integral (fun z =>\n              p a (x v) z / p a (x u+1) z *\n                intervalSymbol f ((t v).val+1) ((t u).val+1) z (j v) (j u)) else 0) -\n            (a.atSite (x u) : ℂ)⁻¹ * C.integral (fun w => C.integral (fun z =>\n              (intervalSymbol f ((t v).val+1) (m+2) w *\n                BlockToeplitzPolynomial.reproducingKernel a C f N M m w z *\n                intervalSymbol f 0 ((t u).val+1) z) (j v) (j u) *\n                (p a (x v) w/(p a (M+N) w * p a (x u+1) z))))))",
+      "signature_token_sha256": "d858154c2ca9eeadf3d2babe88c550b86225fc63832930007f46c4699fc70557",
+      "proof_status": "proved in the corresponding solution",
+      "external_mathematical_hypotheses": "Exactly the explicit hypotheses in the signature and the definitions referenced there; see CORRESPONDENCE.md",
+      "challenge": "comparators/ComparatorChecks/Matrix/Challenge.lean"
+    }
+  ]
+}
