@@ -1,0 +1,13 @@
+.lake/packages/Cli/.lake/build/lib/lean
+.lake/packages/batteries/.lake/build/lib/lean
+.lake/packages/Qq/.lake/build/lib/lean
+.lake/packages/aesop/.lake/build/lib/lean
+.lake/packages/proofwidgets/.lake/build/lib/lean
+.lake/packages/importGraph/.lake/build/lib/lean
+.lake/packages/LeanSearchClient/.lake/build/lib/lean
+.lake/packages/plausible/.lake/build/lib/lean
+.lake/packages/mathlib/.lake/build/lib/lean
+vendor/DetStructures/.lake/build/lib/lean
+vendor/KM/.lake/build/lib/lean
+.lake/build/lib/lean
+<pinned-toolchain>/lib/lean

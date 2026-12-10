@@ -1,0 +1,134 @@
+{
+  "source_commit": "56ef5f990c2d60dd10ae9ef5a93ac06094968529",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "manifest_sha256": "d7aff6080982180b8327a59f3738ec2bf6b3d1fbc8f7fc83620ee7420d22eb7b",
+  "packages": [
+    {
+      "name": "mathlib",
+      "type": "public git",
+      "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    },
+    {
+      "name": "plausible",
+      "type": "public git",
+      "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+    },
+    {
+      "name": "LeanSearchClient",
+      "type": "public git",
+      "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+    },
+    {
+      "name": "importGraph",
+      "type": "public git",
+      "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+    },
+    {
+      "name": "proofwidgets",
+      "type": "public git",
+      "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+    },
+    {
+      "name": "aesop",
+      "type": "public git",
+      "rev": "4a174c490d8707121c4a9290800489f105d85e07"
+    },
+    {
+      "name": "Qq",
+      "type": "public git",
+      "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+    },
+    {
+      "name": "batteries",
+      "type": "public git",
+      "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+    },
+    {
+      "name": "Cli",
+      "type": "public git",
+      "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+    },
+    {
+      "name": "kmPolynomials",
+      "type": "bundled source",
+      "path": "vendor/KM"
+    },
+    {
+      "name": "detStructures",
+      "type": "bundled source",
+      "path": "vendor/DetStructures"
+    }
+  ],
+  "date": "2026-12-10",
+  "system": "Linux x86_64",
+  "lean_compiler_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "cpu_affinity": "0-3",
+  "initial_project_build_directory": "absent",
+  "initial_bundled_build_directories": "absent",
+  "dependency_cache_download": "unavailable; dependencies compiled from pinned public sources",
+  "production_modules_compiled": 459,
+  "operations": [
+    {
+      "operation": "production-build",
+      "command": [
+        "lake",
+        "--no-ansi",
+        "--no-cache",
+        "build",
+        "InhomogeneousModels",
+        "InhomogeneousModels.BlockToeplitzRHPNorm",
+        "InhomogeneousModels.BridgeRHPCauchyGluing"
+      ],
+      "started_utc": "2026-12-10T12:47:22.844035+00:00",
+      "elapsed_seconds": 4445.79,
+      "exit_code": 0
+    },
+    {
+      "operation": "solution-build",
+      "command": [
+        "lake",
+        "--no-ansi",
+        "--no-cache",
+        "build",
+        "ComparatorChecks.Solution",
+        "ComparatorChecks.Matrix.Solution"
+      ],
+      "started_utc": "2026-12-10T14:01:28.633847+00:00",
+      "elapsed_seconds": 17.55,
+      "exit_code": 0
+    },
+    {
+      "operation": "statement-consumer",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "--trust=0",
+        "-DautoImplicit=false",
+        "verification/Check.lean"
+      ],
+      "started_utc": "2026-12-10T14:01:46.181578+00:00",
+      "elapsed_seconds": 3.54,
+      "exit_code": 0
+    },
+    {
+      "operation": "axiom-policy",
+      "command": [
+        "python3",
+        "-B",
+        "verification/check.py",
+        "--axiom-log",
+        "verification/evidence/clean-build-statement-axioms.txt"
+      ],
+      "started_utc": "2026-12-10T14:01:49.725437+00:00",
+      "elapsed_seconds": 0.05,
+      "exit_code": 0
+    }
+  ],
+  "log_extraction": "Build log copies retain newly compiled production/solution module lines and completion receipts. Axiom consumer output is unchanged. Search paths are relative to the checkout or pinned toolchain.",
+  "original_log_sha256": {
+    "production-build.log": "892180fe864258ebaff5506a8bb7f96c7c8d18df7ff01f12293b338c67655770",
+    "solution-build.log": "df67183771ce22ad9f66aaa905498594c06b3cb0c0bdf3b892512a49258a1229",
+    "statement-consumer.log": "96c06cd5c302433b1662c3f15bccc5cfa3af5b368b5be1b010b41a7a75d81707"
+  }
+}

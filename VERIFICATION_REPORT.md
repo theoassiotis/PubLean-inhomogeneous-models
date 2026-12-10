@@ -20,10 +20,9 @@ The following checks were completed on this source distribution.
 - Documentation links, script syntax, and exclusion of repository metadata,
   caches, workflow files and development material.
 
-A clean build of the packaged layout and compiled checks of its new
-entry points have not been performed. The source-preservation checks
-establish lexical agreement of executable content, rather than a new
-compiled verification of the relocated packages.
+The initial source-distribution checks established lexical agreement.
+The clean compilation and interface checks of the packaged layout are
+recorded below.
 
 ## Historical mathematical verification
 
@@ -45,9 +44,9 @@ sources now supplied locally. The Lean module names are preserved.
 
 The distribution preserves the executable content of these mathematical
 sources and the JSON comparator configurations. The `comparators` source
-root and vendored package paths change the build arrangement. Historical
-acceptance has not been rerun for this arrangement. The verification
-scripts provide the corresponding checks for a new build.
+root and vendored package paths change the build arrangement. The new
+compilation checks below cover this arrangement. The historical Comparator
+and independent-kernel runs have not been repeated for the relocated packages.
 
 [Historical comparator logs](verification/evidence/comparator-principal.log) ·
 [Matrix log](verification/evidence/comparator-matrix.log) ·
@@ -79,3 +78,49 @@ asymptotic theorem remain outside the completed claims. Foundational
 axiom checks and kernel acceptance establish the formal statements and
 proofs. The correspondence document identifies their mathematical objects
 and explicit hypotheses.
+
+## Clean source build — 10 December 2026
+
+The tested release source commit is
+`56ef5f990c2d60dd10ae9ef5a93ac06094968529`. A fresh isolated Linux
+checkout of this commit started with no project or bundled companion build
+outputs. Lean 4.35.0 was obtained from the official release. All nine public
+Git dependencies matched the lockfile, and the two companion packages
+resolved to `vendor/DetStructures` and `vendor/KM`. Every explicit Lean
+search path was inside that checkout or the pinned standard toolchain.
+
+The documented cache command first encountered an unwritable default
+cache directory. With a writable cache directory, the cache endpoint
+returned HTTP 403 through the network policy. That download was stopped
+with exit 143. The dependencies were then compiled from their pinned
+public source, with CPU affinity limited to four cores.
+
+| Command | Result | Scope |
+| --- | --- | --- |
+| `lake --no-ansi --no-cache build InhomogeneousModels InhomogeneousModels.BlockToeplitzRHPNorm InhomogeneousModels.BridgeRHPCauchyGluing` | Exit 0, 4,595 jobs, 4,445.79 seconds | All 459 production modules freshly compiled, together with their imported bundled and public dependencies. |
+| `lake --no-ansi --no-cache build ComparatorChecks.Solution ComparatorChecks.Matrix.Solution` | Exit 0, 17.55 seconds | Both complete solution modules and their shared definitions compiled. |
+| `lake env lean --trust=0 -DautoImplicit=false verification/Check.lean` | Exit 0, 3.54 seconds | Principal theorem applications and the 25 comparison declarations elaborated. |
+| Axiom-log policy check | Exit 0 | All 25 comparison declarations reported only permitted axioms. |
+
+The axiom output contains only `propext`, `Classical.choice` and
+`Quot.sound`. Source and statement contracts retain the mathematical
+content of the source distribution. Mathematical source, proofs,
+namespaces, imports, dependency revisions, toolchain and Lake settings
+retain their source-commit identities.
+The additional packaging change is an ignore rule for build directories
+inside the bundled packages. The inventory hashes were refreshed for this
+report, that ignore rule and the new evidence.
+
+This run compiled the documented production targets and the dependencies
+they import. It does not claim a build of every unused companion module.
+The historical Comparator and kernel evidence above is retained unchanged.
+No new Comparator, proof-export or independent-kernel run was performed.
+Compilation does not independently establish correspondence with the paper.
+The stated corrections and scope qualifications continue to apply.
+
+[Source-bound receipt](verification/evidence/clean-build.json) ·
+[Production module coverage](verification/evidence/clean-build-production-modules.txt) ·
+[Production build excerpt](verification/evidence/clean-build-production-build.log) ·
+[Solution build excerpt](verification/evidence/clean-build-solution-build.log) ·
+[Statement and axiom output](verification/evidence/clean-build-statement-axioms.txt) ·
+[Resolved search paths](verification/evidence/clean-build-search-path.txt)
